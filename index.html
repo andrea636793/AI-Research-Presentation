@@ -1,12 +1,112 @@
 <!doctype html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANDREA-LLM | 주간 연구 기록</title><meta name="description" content="자체 신경망의 구현과 학습 가능성을 검증한 주간 연구 기록. 데이터 처리, 수학 학습 실험, 실제 추론 평가."><style>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ANDREA-LLM | 주간 연구 발표</title><meta name="description" content="자체 신경망의 구현과 학습 가능성을 검증한 주간 연구 기록. 데이터 처리, 수학 학습 실험, 실제 추론 평가."><style>
 :root{--ink:#172b3d;--navy:#142c42;--muted:#536779;--teal:#087c75;--bg:#f3f6f8;--line:#d4dfe7;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR','Malgun Gothic','Apple SD Gothic Neo',system-ui,sans-serif;line-height:1.65;word-break:keep-all}a{color:var(--teal)}header{background:var(--navy);color:white;border-top:6px solid var(--teal)}.wrap{max-width:1100px;margin:auto;padding:0 28px}header .wrap{padding-top:42px;padding-bottom:38px}.eyebrow{font-size:.8rem;letter-spacing:.07em;font-weight:700;color:var(--teal)}header .eyebrow{color:#9ed8cf}h1{font-size:clamp(1.9rem,4.3vw,3.05rem);line-height:1.25;margin:12px 0}h2{font-size:clamp(1.35rem,2.6vw,1.85rem);line-height:1.4;margin:0 0 18px}h3{font-size:1.08rem;margin:0 0 10px}p{margin:.55em 0 1em}header p{color:#d0e1eb;margin-bottom:0}nav{background:white;border-bottom:1px solid var(--line)}nav .wrap{display:flex;gap:22px;flex-wrap:wrap;padding-top:13px;padding-bottom:13px}nav a{font-weight:650;text-decoration:none;font-size:.91rem}main.wrap{padding-top:28px;padding-bottom:36px}section{margin-bottom:24px;background:white;border:1px solid var(--line);border-radius:12px;padding:28px}section .eyebrow{margin-bottom:6px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.metric{padding:22px;border:1px solid var(--line);border-radius:9px}.metric .label{color:var(--muted);font-weight:600;font-size:.91rem}.big{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:var(--navy);letter-spacing:-.04em;line-height:1.3;margin:8px 0}.muted,small{color:var(--muted)}.note{font-size:.88rem;color:var(--muted);border-left:3px solid var(--teal);padding:4px 0 4px 12px;margin:17px 0 0}.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:.94rem}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--navy);background:#f3f6f8;font-weight:700}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}tr:last-child td{border-bottom:0}.chart{margin:18px 0 14px;border:1px solid var(--line);border-radius:8px;padding:15px}svg{width:100%;height:auto;display:block}.results{background:var(--navy);color:white}.results .big{color:white}.results .label,.results .muted{color:#c7dbe5}.results .metric{border-color:#4c6477}.plan .metric{background:#f4f8f7}.tag{display:inline-block;background:#e2f0ed;color:#085e57;padding:3px 9px;border-radius:4px;font-size:.82rem;font-weight:700}.button{display:inline-block;background:var(--teal);color:white;text-decoration:none;border-radius:7px;padding:10px 16px;font-weight:700;margin:6px 8px 0 0}.button.secondary{background:white;border:1px solid var(--teal);color:var(--teal)}footer{border-top:1px solid var(--line);padding:20px 0 30px;font-size:.84rem;color:var(--muted)}details{border-top:1px solid var(--line);margin-top:20px;padding-top:14px}summary{cursor:pointer;color:var(--teal);font-weight:700}ul{padding-left:1.35em}li{margin:.4em 0}@media(max-width:660px){.wrap{padding-left:16px;padding-right:16px}section{padding:19px}.grid{grid-template-columns:1fr}nav .wrap{gap:15px}th,td{padding:9px 8px;font-size:.85rem}}
 </style></head><body>
 <header><div class="wrap"><div class="eyebrow">AI응용SW과 · 26년 2기 · 주간 연구 기록</div><h1>ANDREA-LLM</h1><p>직접 구성한 신경망을 학습시킬 수 있는가? 실제로 정확한 답변을 생성할 수 있는가?</p><p>이정욱 · 2026.12.03</p></div></header>
 <nav><div class="wrap"><a href="#work">수행한 연구</a><a href="#results">실험 결과</a><a href="#next">다음 실험</a></div></nav>
-<main class="wrap"><section id="work"><div class="eyebrow">01 / 이번 주 수행한 연구</div><h2>데이터 처리와 자체 신경망 학습</h2><div class="grid"><article class="metric"><div class="label">모국어판 위키백과</div><div class="big">약 340 MiB</div><p>데이터 정제 및 형식 변환 프로그램을 개발했습니다.</p><small>연구 대상 파일 규모이며 해당 데이터의 신경망 학습은 아직 수행하지 않았습니다.</small></article><article class="metric"><div class="label">최대 모델 규모</div><div class="big">9,064,448개</div><p>외부 사전학습 가중치를 사용하지 않고 신경망을 구성했습니다.</p><small>영어 수학 문제(GSM8K) 7,473개: 학습 6,758개, 검증 715개.</small></article></div><p class="note">두 컴퓨터에서 개발한 소프트웨어를 통합하고 자동화 테스트 237개를 모두 통과했습니다. 소프트웨어 검증은 모델의 정답률을 의미하지 않습니다.</p><details><summary>신경망 구조 비교 실험 상세보기</summary><p>4종의 모델을 각각 2회 반복 학습한 후, 동일한 128토큰 문맥으로 검증 토큰 115,762개를 평가했습니다.</p><div class="scroll"><table><thead><tr><th>모델</th><th class="num">매개변수</th><th class="num">학습 문맥</th><th class="num">토큰 정확도</th><th class="num">혼란도</th></tr></thead><tbody><tr><td>A</td><td class="num">2,906,880</td><td class="num">128</td><td class="num">29.83%</td><td class="num">65.40</td></tr><tr><td>B</td><td class="num">2,956,032</td><td class="num">512</td><td class="num">25.95%</td><td class="num">82.59</td></tr><tr><td>C</td><td class="num">8,966,144</td><td class="num">128</td><td class="num">40.19%</td><td class="num">32.64</td></tr><tr><td>D</td><td class="num">9,064,448</td><td class="num">512</td><td class="num">36.03%</td><td class="num">43.19</td></tr></tbody></table></div><p class="note">이번 조건에서 C 모델이 가장 높은 토큰 정확도를 기록했습니다. 모델 크기와 문맥 길이만으로 성능을 일반화할 수 없습니다.</p></details></section>
-<section id="results"><div class="eyebrow">02 / 실제 측정 결과</div><h2>반복 학습으로 예측 능력이 향상되었습니다.</h2><div class="grid"><article class="metric"><div class="label">두 모델의 누적 입력 토큰 위치</div><div class="big">10,555,660</div></article><article class="metric"><div class="label">두 모델의 최적화 단계</div><div class="big">8,450회</div></article></div><p>같은 906만 매개변수 모델 두 개를 각각 다섯 번 학습시켜 질문·답변 전체 학습과 답변 중심 학습을 비교했습니다.</p><div class="chart"><h3>검증 답변 토큰 정확도</h3><svg role="img" aria-label="답변 중심 모델 37.67퍼센트에서 54.38퍼센트, 전체 학습 모델 34.40퍼센트에서 53.65퍼센트로 증가" viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg"><g stroke="#d4dfe7" stroke-width="1"><path d="M70 35H635M70 100H635M70 165H635M70 230H635"/></g><g font-size="12" fill="#536779" text-anchor="end"><text x="58" y="39">60%</text><text x="58" y="104">50%</text><text x="58" y="169">40%</text><text x="58" y="234">30%</text></g><polyline points="88,201.37 219,131.33 350,104.01 481,87.71 612,76.27" fill="none" stroke="#2764a0" stroke-width="3"/><polyline points="88,180.12 219,116.77 350,94.53 481,79.75 612,71.50" fill="none" stroke="#087c75" stroke-width="3"/><g fill="#087c75"><circle cx="88" cy="180.12" r="4"/><circle cx="219" cy="116.77" r="4"/><circle cx="350" cy="94.53" r="4"/><circle cx="481" cy="79.75" r="4"/><circle cx="612" cy="71.50" r="4"/></g><g fill="#087c75" font-size="13" font-weight="700" text-anchor="middle"><text x="88" y="167">37.67%</text><text x="219" y="103">47.42%</text><text x="350" y="81">50.84%</text><text x="481" y="66">53.11%</text><text x="612" y="58">54.38%</text></g><g fill="#536779" font-size="13" text-anchor="middle"><text x="88" y="250">1회</text><text x="219" y="250">2회</text><text x="350" y="250">3회</text><text x="481" y="250">4회</text><text x="612" y="250">5회</text></g><g font-size="12" fill="#536779"><path d="M170 272h25" stroke="#2764a0" stroke-width="3"/><text x="202" y="276">전체 학습</text><path d="M346 272h25" stroke="#087c75" stroke-width="3"/><text x="378" y="276">답변 중심 학습</text></g></svg><small>검증 715문제, 답변 예측 대상 토큰 69,785개. 올바른 앞선 문맥을 제공한 조건에서 측정.</small></div><div class="scroll"><table><thead><tr><th>반복 학습</th><th class="num">전체 학습</th><th class="num">답변 중심 학습</th></tr></thead><tbody><tr><td>1회</td><td class="num">34.40%</td><td class="num">37.67%</td></tr><tr><td>2회</td><td class="num">45.18%</td><td class="num">47.42%</td></tr><tr><td>3회</td><td class="num">49.38%</td><td class="num">50.84%</td></tr><tr><td>4회</td><td class="num">51.89%</td><td class="num">53.11%</td></tr><tr><td>5회</td><td class="num">53.65%</td><td class="num">54.38%</td></tr></tbody></table></div></section>
-<section class="results"><div class="eyebrow" style="color:#9ed8cf">실제 답변 생성 평가</div><h2>토큰 예측 정확도와 문제 정답률은 다릅니다.</h2><p>32문제 × 3종 모델 × 2가지 생성 방식 = 192개 답변</p><div class="grid"><article class="metric"><div class="label">정답 수치 일치</div><div class="big">6 / 192</div><small class="muted">3.125%</small></article><article class="metric"><div class="label">엄격한 종합 검증 통과</div><div class="big">0 / 192</div><small class="muted">검증 가능한 산술 계산 정확도 107/651 (16.44%)</small></article></div><p>소형 신경망의 학습과 생성 가능성은 확인했으나 신뢰할 수 있는 추론 능력은 입증하지 못했습니다.</p><small class="muted">반복적으로 사용한 검증 문제 일부에 대한 결과이며, 독립 시험 데이터에 대한 성능은 아닙니다.</small></section>
-<section id="next" class="plan"><div class="eyebrow">03 / 다음 실험 및 토론</div><h2>상용 LLM에 가까워질 수 있을까?</h2><span class="tag">다음 실험 목표 · 아직 미달성</span><div class="grid" style="margin-top:15px"><article class="metric"><div class="label">매개변수</div><div class="big">906만 → 1억</div><p>약 11배 확대</p></article><article class="metric"><div class="label">모델당 누적 입력 토큰 위치</div><div class="big">528만 → 20억</div><p>약 379배 확대</p></article></div><p>모국어 데이터의 이용 조건과 품질을 확인하고, 신경망 규모를 확대하여 모국어 생성 능력과 질문에 답하는 능력을 평가할 계획입니다.</p><p class="note">89시간 이내에 20억 토큰을 처리하려면 초당 최소 약 6,243토큰이 필요합니다. 실제 1억 매개변수 모델의 처리 속도 및 분산 학습 효율은 아직 측정되지 않았습니다. 상용 LLM에 해당하는 범용 성능이나 완료 시점을 보장할 수 없습니다.</p><h3 style="margin-top:24px">함께 논의할 질문</h3><p>현재 보유한 컴퓨터와 자체 학습 기술로 자연스럽고 정확한 모국어 답변을 생성하는 언어 모델을 어느 수준까지 구현할 수 있을까요?</p></section>
+<main class="wrap">
+
+<section id="work">
+<div class="eyebrow">01 / 이번 주 수행한 연구</div>
+<h2>데이터 처리와 자체 신경망 학습</h2>
+
+<p>저는 이번 주에 ANDREA-LLM이라는 인공지능 모델을 직접 구현하고 학습 및 성능 평가 실험을 진행하였습니다.</p>
+<p>두 대의 컴퓨터를 활용하여 약 340MiB 규모의 모국어판 위키백과를 대상으로 데이터 정제 및 형식 변환 프로그램을 개발하였으며, 영어 수학 문제 데이터셋인 GSM8K를 활용하여 신경망 학습을 진행하였습니다.</p>
+<p>GSM8K의 공식 학습 데이터 7,473개를 학습용 데이터 6,758개와 검증용 데이터 715개로 분할하였습니다. 이번 주에 구현한 신경망의 최대 모델 규모는 9,064,448개의 매개변수입니다.</p>
+<p>모국어판 위키백과 데이터의 신경망 학습은 아직 진행하지 않았습니다.</p>
+
+<div class="grid"><article class="metric"><div class="label">모국어판 위키백과</div><div class="big">약 340 MiB</div><p>데이터 정제 및 형식 변환 프로그램을 개발했습니다.</p><small>연구 대상 파일 규모이며 해당 데이터의 신경망 학습은 아직 수행하지 않았습니다.</small></article><article class="metric"><div class="label">최대 모델 규모</div><div class="big">9,064,448개</div><p>외부 사전학습 가중치를 사용하지 않고 신경망을 구성했습니다.</p><small>영어 수학 문제(GSM8K) 7,473개: 학습 6,758개, 검증 715개.</small></article></div>
+
+<h3 style="margin-top:28px">소프트웨어 개발 및 검증</h3>
+
+<div class="metric">
+<div class="label">소프트웨어 자동화 테스트</div>
+<div class="big">237 / 237</div>
+<p>전체 자동화 테스트 통과</p>
+</div>
+
+<p>두 대의 컴퓨터에서 개발한 소프트웨어를 통합한 후 자동화 테스트 237개를 모두 통과하였습니다.</p>
+<p>신경망을 구축한다는 것은 인공신경망의 수학적 구조를 설계하고 프로그램으로 구현한다는 의미입니다. 신경망을 학습시킨다는 것은 내부 매개변수를 수학적으로 최적화하여 데이터를 예측하는 능력을 향상시키는 과정입니다.</p>
+<p>자동화 테스트는 이러한 프로그램이 의도한 대로 작동하는지 검사하는 과정입니다.</p>
+<p>대표적인 검증 내용은 다음과 같습니다.</p>
+<ol><li>데이터를 올바르게 수집하고 정제하는가?</li>
+<li>문장을 토큰으로 변환하는 기능이 정상적으로 작동하는가?</li>
+<li>신경망의 학습 기능이 정상적으로 작동하는가?</li>
+<li>학습된 매개변수를 저장하고 다시 불러올 수 있는가?</li>
+<li>두 컴퓨터에서 개발한 프로그램을 통합하더라도 기존 기능이 정상적으로 작동하는가?</li></ol>
+
+</section>
+
+<section id="results">
+<div class="eyebrow">02 / 신경망 학습 및 실험 결과</div>
+<h2>신경망 구조 비교</h2>
+
+<p>신경망 구조에 따른 성능 차이를 확인하기 위하여 네 가지 모델을 각각 2회 반복 학습하였습니다.</p>
+<p>이후 동일한 128토큰 문맥 조건에서 검증 토큰 115,762개를 평가하였습니다.</p>
+<p>그 결과, 8,966,144개의 매개변수를 가진 C모델이 40.19%로 가장 높은 토큰 예측 정확도를 기록하였습니다.</p>
+<p>이번 실험에서는 매개변수가 가장 많은 모델이 반드시 가장 높은 예측 정확도를 기록하는 것은 아니라는 점을 확인하였습니다.</p>
+
+<div class="scroll"><table><thead><tr><th>모델</th><th class="num">매개변수</th><th class="num">학습 문맥</th><th class="num">토큰 정확도</th><th class="num">혼란도</th></tr></thead><tbody><tr><td>A</td><td class="num">2,906,880</td><td class="num">128</td><td class="num">29.83%</td><td class="num">65.40</td></tr><tr><td>B</td><td class="num">2,956,032</td><td class="num">512</td><td class="num">25.95%</td><td class="num">82.59</td></tr><tr><td>C</td><td class="num">8,966,144</td><td class="num">128</td><td class="num">40.19%</td><td class="num">32.64</td></tr><tr><td>D</td><td class="num">9,064,448</td><td class="num">512</td><td class="num">36.03%</td><td class="num">43.19</td></tr></tbody></table></div>
+
+<h2 style="margin-top:36px">반복 학습 및 학습 방식 비교</h2>
+
+<div class="grid"><article class="metric"><div class="label">두 모델의 누적 입력 토큰 위치</div><div class="big">10,555,660</div></article><article class="metric"><div class="label">두 모델의 최적화 단계</div><div class="big">8,450회</div></article></div>
+
+<p>질문과 답변 전체를 학습 대상으로 하는 F모델과 답변 부분을 중심으로 학습하는 G모델을 구성하여 각각 5회 반복 학습하였습니다.</p>
+<p>BPE 토크나이저를 활용하여 문장을 토큰으로 변환한 후, 각 모델은 5,277,830개의 누적 입력 토큰 위치를 처리하였습니다.</p>
+<p>따라서 두 모델에서 처리한 누적 입력 토큰 위치의 합계는 10,555,660개입니다.</p>
+<p>학습 과정에서는 수학 문제를 최대 8개씩 묶어 하나의 배치로 구성하였습니다. 전체 학습 문제 6,758개를 한 번 학습할 때 845회의 최적화 단계를 진행하였으며, 각각 5회 반복하여 모델당 4,225회, 두 모델을 합산하여 총 8,450회의 최적화 단계를 진행하였습니다.</p>
+<p>그 결과 답변 중심 학습 모델인 G모델의 검증 답변 토큰 정확도가 37.67%에서 54.38%로 향상되었습니다.</p>
+
+<div class="chart"><h3>검증 답변 토큰 정확도</h3><svg role="img" aria-label="답변 중심 모델 37.67퍼센트에서 54.38퍼센트, 전체 학습 모델 34.40퍼센트에서 53.65퍼센트로 증가" viewBox="0 0 680 285" xmlns="http://www.w3.org/2000/svg"><g stroke="#d4dfe7" stroke-width="1"><path d="M70 35H635M70 100H635M70 165H635M70 230H635"/></g><g font-size="12" fill="#536779" text-anchor="end"><text x="58" y="39">60%</text><text x="58" y="104">50%</text><text x="58" y="169">40%</text><text x="58" y="234">30%</text></g><polyline points="88,201.37 219,131.33 350,104.01 481,87.71 612,76.27" fill="none" stroke="#2764a0" stroke-width="3"/><polyline points="88,180.12 219,116.77 350,94.53 481,79.75 612,71.50" fill="none" stroke="#087c75" stroke-width="3"/><g fill="#087c75"><circle cx="88" cy="180.12" r="4"/><circle cx="219" cy="116.77" r="4"/><circle cx="350" cy="94.53" r="4"/><circle cx="481" cy="79.75" r="4"/><circle cx="612" cy="71.50" r="4"/></g><g fill="#087c75" font-size="13" font-weight="700" text-anchor="middle"><text x="88" y="167">37.67%</text><text x="219" y="103">47.42%</text><text x="350" y="81">50.84%</text><text x="481" y="66">53.11%</text><text x="612" y="58">54.38%</text></g><g fill="#536779" font-size="13" text-anchor="middle"><text x="88" y="250">1회</text><text x="219" y="250">2회</text><text x="350" y="250">3회</text><text x="481" y="250">4회</text><text x="612" y="250">5회</text></g><g font-size="12" fill="#536779"><path d="M170 272h25" stroke="#2764a0" stroke-width="3"/><text x="202" y="276">전체 학습</text><path d="M346 272h25" stroke="#087c75" stroke-width="3"/><text x="378" y="276">답변 중심 학습</text></g></svg><small>검증 715문제, 답변 예측 대상 토큰 69,785개. 올바른 앞선 문맥을 제공한 조건에서 측정.</small></div>
+
+<div class="scroll"><table><thead><tr><th>반복 학습</th><th class="num">전체 학습</th><th class="num">답변 중심 학습</th></tr></thead><tbody><tr><td>1회</td><td class="num">34.40%</td><td class="num">37.67%</td></tr><tr><td>2회</td><td class="num">45.18%</td><td class="num">47.42%</td></tr><tr><td>3회</td><td class="num">49.38%</td><td class="num">50.84%</td></tr><tr><td>4회</td><td class="num">51.89%</td><td class="num">53.11%</td></tr><tr><td>5회</td><td class="num">53.65%</td><td class="num">54.38%</td></tr></tbody></table></div>
+
+</section>
+
+<section class="results">
+
+<div class="eyebrow" style="color:#9ed8cf">실제 문제 해결 능력 평가</div>
+
+<h2>토큰 예측 정확도와 문제 정답률은 다릅니다.</h2>
+
+<p>32문제 × 3종 모델 × 2가지 생성 방식 = 192개 답변</p>
+
+<div class="grid"><article class="metric"><div class="label">정답 수치 일치</div><div class="big">6 / 192</div><small class="muted">3.125%</small></article><article class="metric"><div class="label">정답·산술식·응답 형식 동시 검증</div><div class="big">0 / 192</div><small class="muted">검증 가능한 산술 계산 정확도 107/651 (16.44%)</small></article></div>
+
+<p>이번 실험을 통해 토큰 예측 정확도가 실제 문제 정답률과 반드시 일치하지는 않는다는 사실을 확인하였습니다.</p>
+<p>3종의 모델에 각각 32개의 수학 문제를 입력하고, 두 가지 답변 생성 방식을 적용하여 총 192개의 답변을 생성하였습니다.</p>
+<p>그중 최종 정답 수치가 일치한 답변은 6개로, 전체 답변의 3.125%였습니다.</p>
+<p>또한 다음 세 가지 조건을 동시에 충족하는지를 검증하였습니다.</p>
+<ol><li>생성한 최종 정답 수치가 실제 정답과 일치하는가?</li>
+<li>답변에 포함된 검증 대상 중간 산술 계산식이 모두 정확한가?</li>
+<li>답변 생성 도중 질문이나 답변의 역할 구분자를 다시 생성하지 않는가?</li></ol>
+<p>세 가지 조건을 모두 충족한 답변은 192개 중 하나도 없었습니다.</p>
+<p>검증 가능한 중간 산술 계산식 651개 중 정확한 계산식은 107개로, 산술 정확도는 16.44%였습니다.</p>
+<p>결과적으로 소형 신경망을 직접 구현하고 학습시켜 답변을 생성하는 것은 가능하였으나, 신뢰할 수 있는 수학적 추론 능력은 아직 입증하지 못하였습니다.</p>
+<p>이번 결과는 검증 데이터의 일부를 사용한 실험 결과이며 독립 시험 데이터에 대한 성능은 아닙니다.</p>
+
+</section>
+
+<section id="next" class="plan">
+
+<div class="eyebrow">03 / 다음 주 연구 계획</div>
+
+<h2>신경망 규모 및 학습량 확대</h2>
+
+<span class="tag">다음 실험 목표 · 아직 미달성</span>
+
+<div class="grid" style="margin-top:15px"><article class="metric"><div class="label">매개변수</div><div class="big">906만 → 1억</div><p>약 11배 확대</p></article><article class="metric"><div class="label">모델당 누적 입력 토큰 위치</div><div class="big">528만 → 20억</div><p>약 379배 확대</p></article></div>
+
+<p>다음 주에는 신경망의 규모와 학습량을 확대하는 실험을 진행하고자 합니다.</p>
+<p>신경망의 매개변수를 약 906만 개에서 1억 개로 약 11배 확대하고, 모델당 누적 입력 토큰 위치를 약 528만 개에서 20억 개로 약 379배 확대하는 것이 목표입니다.</p>
+<p>모국어 데이터의 이용 조건과 품질을 확인한 후 학습에 활용하고, 모국어 문장 생성 능력과 질문에 답하는 능력을 평가하고자 합니다.</p>
+<p>또한 토큰 예측 정확도뿐만 아니라 실제 문제 정답률과 산술 정확도를 함께 개선할 수 있는 학습 방법을 연구할 계획입니다.</p>
+<p>89시간 이내에 20억 개의 토큰 위치를 처리하기 위해서는 초당 최소 약 6,243개의 토큰 위치를 처리해야 합니다.</p>
+<p>다만 실제 1억 개의 매개변수를 가진 모델의 처리 속도와 분산 학습 효율은 아직 측정되지 않았으므로, 목표 달성 여부나 상용 LLM 수준의 범용적인 성능을 보장할 수는 없습니다.</p>
+<p>궁극적으로 현재 보유한 컴퓨터와 자체 학습 기술을 활용하여 언어 모델을 어느 수준까지 구현할 수 있는지 연구하고자 합니다.</p>
+
+</section>
+
 </main>
 <footer><div class="wrap">2026.12.03 · 이정욱 · 주간 연구 발표 자료<br>집계된 실험 결과만 포함합니다. 원본 데이터, 가중치 및 내부 소스코드는 포함하지 않습니다.</div></footer></body></html>
